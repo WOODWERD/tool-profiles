@@ -1,5 +1,9 @@
 # Changelog
 
+## x0.0.3
+
+- The All WOODWERD tools menu lists Know Tools, guides to using hand tools correctly.
+
 ## x0.0.2
 
 - Trace Ctrl can hand a tool straight to the share form on this page.
