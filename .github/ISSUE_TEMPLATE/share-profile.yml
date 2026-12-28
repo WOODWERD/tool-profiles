@@ -1,0 +1,75 @@
+name: Share a tool profile
+description: Add a tool to the library, fix one, or say that a bin you printed fits.
+title: 'Profile: '
+labels: ['profile']
+# Every field is text, because GitHub only promises to fill in text fields from a link.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The library page fills in most of this for you. Start there if you came straight here.
+        Everything on this form is public, so leave out anything private. No photos, please.
+  - type: input
+    id: request
+    attributes:
+      label: What are you sharing?
+      description: '"A new tool", "A fix to a profile already here" or "A bin I printed fits".'
+      value: A new tool
+    validations:
+      required: true
+  - type: input
+    id: brand
+    attributes:
+      label: Brand
+      placeholder: KNIPEX
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: Part number
+      description: Or a short description, if the tool has no number.
+      placeholder: 08 22 185
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: Type of tool
+      description: '"Pliers", "Cutters", "Drivers", "Wrenches", "Measuring" or "Other".'
+      placeholder: Pliers
+    validations:
+      required: true
+  - type: input
+    id: length
+    attributes:
+      label: Length in mm
+      description: The longest side of the tool, measured by hand if you can.
+      placeholder: '196'
+  - type: input
+    id: how
+    attributes:
+      label: Measured with
+      description: '"Ruler or tape", "Caliper" or "Not measured".'
+      placeholder: Ruler or tape
+  - type: textarea
+    id: profile
+    attributes:
+      label: Profile
+      description: Filled in by the library page. You can also paste the text of a trace.json here. Leave it empty if you are only saying that a bin fits.
+      render: text
+  - type: upload
+    id: file
+    attributes:
+      label: Or drop in a trace.json
+      description: Only if the profile above is empty. The whole file becomes public, including where you keep the tool if you typed that in Trace Ctrl.
+    validations:
+      required: false
+      accept: '.json'
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I traced this myself from a tool in my hands, and I share it under CC BY-SA 4.0.
+          required: true

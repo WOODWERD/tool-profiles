@@ -1,0 +1,14 @@
+{
+  "name": "tool-profiles",
+  "description": "A shared library of tool profiles, traced by the people who own the tools.",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server 8152 --directory site",
+    "test": "node --test test/*.test.mjs"
+  }
+}

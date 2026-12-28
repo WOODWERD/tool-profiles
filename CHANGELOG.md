@@ -1,0 +1,11 @@
+# Changelog
+
+## x0.0.2
+
+- Trace Ctrl can hand a tool straight to the share form on this page.
+- "Measured with" starts empty, so a length nobody checked isn't shared as measured.
+- The GitHub form only has text fields, because a drop-down could arrive empty.
+
+## x0.0.1
+
+- First version: the library page, the share form, the check and approval by replying "approve".
