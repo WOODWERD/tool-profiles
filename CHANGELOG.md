@@ -1,5 +1,9 @@
 # Changelog
 
+## x0.0.4
+
+- The page's title and description say what the library is for, so searches can find it.
+
 ## x0.0.3
 
 - The All WOODWERD tools menu lists Know Tools, guides to using hand tools correctly.

@@ -1,6 +1,6 @@
 # Tool Profiles
 
-**A shared library of tool profiles, traced by the people who own the tools.**
+**A shared library of true-size tool outlines for Gridfinity bins, foam inserts and shadow boards, traced by the people who own the tools.**
 
 Find your tool and turn it into a Gridfinity bin in [Grid Ctrl](https://woodwerd.github.io/grid-ctrl/), or download its profile as an SVG or DXF. Every size is in mm.
 
