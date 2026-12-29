@@ -49,6 +49,8 @@ for (let attempt = 1; ; attempt++) {
 }
 
 await setLabel(number, 'approved', true);
-await api('POST', `issues/${number}/comments`, { body: `Published as \`${request.tool.id}\`. Thank you.` });
+await api('POST', `issues/${number}/comments`, {
+  body: `Published as \`${request.tool.id}\`. Thank you. It shows on the library page in about two minutes.`,
+});
 await api('PATCH', `issues/${number}`, { state: 'closed', state_reason: 'completed' });
 fs.appendFileSync(process.env.GITHUB_OUTPUT, 'published=yes\n');

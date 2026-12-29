@@ -1,5 +1,10 @@
 # Changelog
 
+## x0.0.5
+
+- The page always asks for the newest list, so a new profile isn't hidden by a saved copy.
+- The reply to an approval says how long the page takes to update.
+
 ## x0.0.4
 
 - The page's title and description say what the library is for, so searches can find it.

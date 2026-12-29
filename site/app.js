@@ -162,7 +162,7 @@ async function openInGridCtrl(url) {
 
 async function load() {
   try {
-    const response = await fetch('profiles/index.json');
+    const response = await fetch('profiles/index.json', { cache: 'no-cache' });
     if (!response.ok) throw Error(response.statusText);
     tools = await response.json();
     showShelf();
