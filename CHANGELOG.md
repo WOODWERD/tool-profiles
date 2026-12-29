@@ -1,5 +1,10 @@
 # Changelog
 
+## x0.0.6
+
+- The library comes first and shows every tool as soon as the page opens. Search only appears once there are more than eight.
+- A new profile shows up within a minute of being published, not up to ten.
+
 ## x0.0.5
 
 - The page always asks for the newest list, so a new profile isn't hidden by a saved copy.

@@ -45,6 +45,7 @@ for (const link of document.querySelectorAll('[data-repo]')) {
 
 /* ---------- the library ---------- */
 
+const FEW = 8; // up to this many tools can be taken in at a glance, without a search
 let tools = [];
 let kind = 'All';
 let pickedId = '';
@@ -63,6 +64,7 @@ function showShelf() {
   };
   const found = tools.filter(matches);
 
+  byId('find').hidden = tools.length <= FEW;
   const kinds = ['All', ...KINDS.filter((name) => tools.some((tool) => tool.kind === name))];
   byId('kinds').replaceChildren(
     ...kinds.map((name) => {
@@ -93,7 +95,9 @@ function showShelf() {
   );
   if (!tools.length) byId('count').textContent = 'No profiles here yet. Yours could be the first.';
   else if (!found.length) byId('count').textContent = 'No profile for that tool yet. Trace yours and share it below.';
-  else byId('count').textContent = `${found.length} ${found.length === 1 ? 'profile' : 'profiles'}, drawn to one scale`;
+  else
+    byId('count').textContent =
+      `${found.length} ${found.length === 1 ? 'tool' : 'tools'}, drawn to one scale. Pick one to make a bin or download its profile.`;
   showPicked(found.find((tool) => tool.id === pickedId) || found[0]);
 }
 
@@ -106,6 +110,7 @@ function chooseKind(name) {
 function pick(id) {
   pickedId = id;
   showPicked(tools.find((tool) => tool.id === id));
+  byId('picked').scrollIntoView({ block: 'nearest' });
 }
 
 function showPicked(tool) {
@@ -162,7 +167,8 @@ async function openInGridCtrl(url) {
 
 async function load() {
   try {
-    const response = await fetch('profiles/index.json', { cache: 'no-cache' });
+    // GitHub keeps copies for ten minutes. A new address each minute gets past them, so new profiles show up.
+    const response = await fetch(`profiles/index.json?${Math.floor(Date.now() / 60000)}`);
     if (!response.ok) throw Error(response.statusText);
     tools = await response.json();
     showShelf();

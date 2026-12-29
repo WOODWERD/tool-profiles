@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="shared.css" />
-    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="page.css?x0.0.6" />
   </head>
   <body>
     <div class="bench">
@@ -308,7 +308,7 @@
         <div class="brand">
           <h1>Tool Profiles</h1>
           <span class="by">Traced by the people who own the tools</span>
-          <span class="by mono">· x0.0.5</span>
+          <span class="by mono">· x0.0.6</span>
         </div>
         <div class="leds">
           <a href="#share" class="guidelink">Share a profile</a>
@@ -341,29 +341,32 @@
       </header>
 
       <main class="page">
-        <section aria-label="Library">
-          <div class="find">
-            <input
-              class="input"
-              type="search"
-              id="search"
-              placeholder="Brand, part number or type"
-              aria-label="Search the profiles"
-            />
-            <div class="choices" id="kinds" role="group" aria-label="Type of tool"></div>
+        <section class="settings" aria-labelledby="libraryHeading">
+          <div class="band"><h2 id="libraryHeading">Library</h2></div>
+          <div class="settings-body">
+            <p class="help" id="count" role="status">Loading the profiles</p>
+            <div class="find" id="find" hidden>
+              <input
+                class="input"
+                type="search"
+                id="search"
+                placeholder="Narrow the list"
+                aria-label="Narrow the list"
+              />
+              <div class="choices" id="kinds" role="group" aria-label="Type of tool"></div>
+            </div>
+            <div class="shelf" id="shelf"></div>
+            <div class="picked" id="picked" aria-live="polite" hidden></div>
           </div>
-          <p class="help" id="count" role="status">Loading the profiles</p>
-          <div class="shelf" id="shelf"></div>
-          <div class="picked" id="picked" aria-live="polite" hidden></div>
         </section>
 
         <section class="settings" id="share" aria-labelledby="shareHeading">
           <div class="band"><h2 id="shareHeading">Share a profile</h2></div>
           <div class="settings-body">
             <p>
-              Trace your tool in <a href="https://woodwerd.github.io/trace-ctrl/">Trace Ctrl</a>, save its tool file and
-              open it here. Only the profile and what you type below is shared. Your photo and where you keep the tool
-              are left out.
+              Trace your tool in <a href="https://woodwerd.github.io/trace-ctrl/">Trace Ctrl</a> and press "Share with
+              the community", or open its tool file here. Only the profile and what you type below is shared. Your photo
+              and where you keep the tool are left out.
             </p>
             <label class="drop" id="drop"
               ><input type="file" id="file" accept=".json,application/json" /><b id="dropTitle">Open a tool file</b
@@ -520,7 +523,7 @@
           >
         </div>
         <p>
-          <b>Tool Profiles x0.0.5</b> · <a data-repo="">Repository</a> ·
+          <b>Tool Profiles x0.0.6</b> · <a data-repo="">Repository</a> ·
           <a data-repo="/blob/main/LICENSE">Code: AGPL-3.0</a> ·
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">Profiles: CC BY-SA 4.0</a> · by WOODWERD LLC
         </p>
@@ -536,6 +539,6 @@
     </div>
 
     <script src="chrome.js"></script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?x0.0.6"></script>
   </body>
 </html>
