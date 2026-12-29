@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { publish, readLibrary } from '../scripts/library.mjs';
+import { correct, publish, readLibrary } from '../scripts/library.mjs';
 import { draw } from '../scripts/png.mjs';
 import { isApproval } from '../scripts/github.mjs';
-import { readRequest } from '../scripts/request.mjs';
+import { correctForm, readCorrections, readRequest } from '../scripts/request.mjs';
 import { driver, form } from './sample.mjs';
 
 const read = (changes, library = [], getFile) => readRequest(form(changes), library, getFile);
@@ -72,13 +72,14 @@ test('any change to the form changes its fingerprint', async () => {
 test('publishing adds, then fixes, then marks as printed', async () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'profiles-'));
   fs.writeFileSync(path.join(folder, 'index.json'), '[]');
-  publish(await read(), 'first', folder);
-  publish(await read({ 'What are you sharing?': 'A fix to a profile already here' }, here), 'second', folder);
-  publish(await read({ 'What are you sharing?': 'A bin I printed fits' }, here), 'third', folder);
+  publish(await read(), 'first', 1, folder);
+  publish(await read({ 'What are you sharing?': 'A fix to a profile already here' }, here), 'second', 2, folder);
+  publish(await read({ 'What are you sharing?': 'A bin I printed fits' }, here), 'third', 3, folder);
   const [tool, ...others] = readLibrary(folder);
   assert.equal(others.length, 0);
   assert.deepEqual(tool.credit, ['@first', '@second']);
   assert.equal(tool.fits, true);
+  assert.equal(tool.request, 2);
   const trace = JSON.parse(fs.readFileSync(path.join(folder, tool.id, 'trace.json')));
   assert.equal(trace.format, 1);
   assert.deepEqual(trace.outline, driver);
@@ -97,4 +98,40 @@ test('only a plain "approve" is an approval', () => {
   for (const reply of ['approve?', 'approve this later', 'do not approve', 'approver', '']) {
     assert.ok(!isApproval(reply), reply);
   }
+});
+
+test('a reply with a correction is read', () => {
+  const { changes } = readCorrections('Part number: 97 72 180\r\nbrand :  KNIPEX\ntype: pliers\n\nthanks');
+  assert.deepEqual(changes, { part: '97 72 180', brand: 'KNIPEX', kind: 'Pliers' });
+  assert.deepEqual(readCorrections('part of a set, I think').changes, {});
+  assert.match(readCorrections('type: hammer').problem, /one of these/);
+});
+
+test('correcting a form changes only those fields, and it still passes', async () => {
+  const changes = { part: '97 72 180', kind: 'Pliers' };
+  const { tool, points, problems } = await readRequest(correctForm(form(), changes), []);
+  assert.deepEqual(problems, []);
+  assert.equal(tool.name, 'Acme 97 72 180');
+  assert.equal(tool.kind, 'Pliers');
+  assert.deepEqual(points, driver);
+  assert.equal(correctForm(form(), {}), form());
+});
+
+test('correcting a published tool moves it and keeps the rest', async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'profiles-'));
+  fs.writeFileSync(path.join(folder, 'index.json'), '[]');
+  publish(await read(), 'first', 1, folder);
+  publish(await read({ 'Part number': 'SD 300' }), 'second', 2, folder);
+  const before = readLibrary(folder).find(({ request }) => request === 1);
+  assert.equal(correct(1, { part: '97 72 180' }, folder).tool.id, 'acme-97-72-180');
+  const after = readLibrary(folder).find(({ request }) => request === 1);
+  assert.deepEqual(after, { ...before, id: 'acme-97-72-180', part: '97 72 180', name: 'Acme 97 72 180' });
+  assert.deepEqual(fs.readdirSync(folder).sort(), ['acme-97-72-180', 'acme-sd-300', 'index.json']);
+  const trace = JSON.parse(fs.readFileSync(path.join(folder, after.id, 'trace.json')));
+  assert.equal(trace.name, after.name);
+  assert.deepEqual(trace.outline, driver);
+  assert.match(correct(1, { part: 'SD 300' }, folder).problem, /already in the library/);
+  assert.match(correct(9, { part: 'x' }, folder).problem, /No profile/);
+  assert.equal(correct(1, { kind: 'Pliers' }, folder).tool.kind, 'Pliers');
+  fs.rmSync(folder, { recursive: true });
 });

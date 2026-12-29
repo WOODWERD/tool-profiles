@@ -1,5 +1,10 @@
 # Changelog
 
+## x0.0.7
+
+- A reviewer can correct a brand, part number or type with a one-line reply, before or after publishing.
+- Each tool on the page links to the request it came in with.
+
 ## x0.0.6
 
 - The library comes first and shows every tool as soon as the page opens. Search only appears once there are more than eight.

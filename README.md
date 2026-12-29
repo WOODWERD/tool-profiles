@@ -25,7 +25,19 @@ A check runs by itself and draws your profile. Once a reviewer approves it, it g
 2. If it is the tool it says it is, reply `approve`. The `approved` label does the same. It is published and the request closes.
 3. If not, say what is wrong. When the person edits the form, the check runs again.
 
-Only people who can write to this repo can approve. If the form changes after the check, approval is refused until you have seen the new drawing.
+### Correct a name
+
+Reply on the request with one line for each thing to change:
+
+```text
+part: 97 72 180
+brand: KNIPEX
+type: Pliers
+```
+
+On an open request this changes the form and checks it again, so approve it after that. On a published one it changes the library. **Correct the name** on the library page opens the right request.
+
+Only people who can write to this repo can approve or correct. If the form changes after the check, approval is refused until you have seen the new drawing.
 
 ## Repository layout
 

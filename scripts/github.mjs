@@ -1,5 +1,6 @@
 // Copyright (C) 2026 WOODWERD LLC. SPDX-License-Identifier: AGPL-3.0-only
 // The few GitHub calls the checks need, and the event that started them.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
 export const event = () => JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
@@ -44,3 +45,37 @@ export async function setLabel(number, name, on) {
     if (error.status !== 404) throw error; // it wasn't there
   });
 }
+
+/** Whether someone may review: they can write to this repo. */
+export async function isReviewer({ login }) {
+  const { permission } = await api('GET', `collaborators/${encodeURIComponent(login)}/permission`);
+  return ['admin', 'write'].includes(permission);
+}
+
+const TRIES = 5;
+const git = (...args) => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'inherit'] }).toString();
+
+/** Runs `change`, which edits files in `folder` and gives back a commit message, then pushes the result to main. */
+export async function commitToMain(folder, change) {
+  git('config', 'user.name', 'github-actions[bot]');
+  git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
+  for (let attempt = 1; ; attempt++) {
+    const message = await change();
+    git('add', folder);
+    if (!git('status', '--porcelain', folder).trim()) return; // it is there already
+    git('commit', '-m', message);
+    try {
+      git('push', 'origin', 'HEAD:main');
+      return;
+    } catch (error) {
+      if (attempt === TRIES) throw error;
+      git('fetch', 'origin', 'main'); // another change got in first, so start again from there
+      git('reset', '--hard', 'origin/main');
+    }
+  }
+}
+
+/** Tells the workflow to publish the page. */
+export const publishPage = () => fs.appendFileSync(process.env.GITHUB_OUTPUT, 'published=yes\n');
+
+export const HOW_TO_CORRECT = 'reply with a line such as `part: 97 72 180`, `brand: KNIPEX` or `type: Pliers`';

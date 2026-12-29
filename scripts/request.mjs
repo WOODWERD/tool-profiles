@@ -50,6 +50,38 @@ export function readForm(body) {
 /** The choice that was typed, whatever its capitals. The form's fields are all text. */
 const chosen = (choices, typed = '') => choices.find((choice) => choice.toLowerCase() === typed.toLowerCase());
 
+const CORRECTION = /^[^\S\n]*(brand|part|type)(?: number| of tool)?[^\S\n]*:[^\S\n]*(\S.*)$/gim;
+
+/** Reads a reviewer's reply such as "part: 97 72 180". Gives back what to change, or a problem. */
+export function readCorrections(reply) {
+  const changes = {};
+  for (const [, field, typed] of String(reply).replace(/\r/g, '').matchAll(CORRECTION)) {
+    if (/brand/i.test(field)) changes.brand = plain(typed, 40);
+    else if (/part/i.test(field)) changes.part = plain(typed, 60);
+    else changes.kind = chosen(KINDS, plain(typed, 40));
+  }
+  if ('kind' in changes && !changes.kind) return { problem: `The type has to be one of these: ${KINDS.join(', ')}.` };
+  if (Object.values(changes).includes('')) return { problem: 'There is nothing after the colon.' };
+  return { changes };
+}
+
+/** The form's text with some of its fields changed. */
+export function correctForm(body, changes) {
+  const waiting = { ...changes };
+  return String(body)
+    .replace(/\r/g, '')
+    .split(/^(?=### )/m)
+    .map((part) => {
+      const heading = part.split('\n', 1)[0];
+      const name = HEADINGS[heading.replace(/^### /, '').trim()];
+      if (!heading.startsWith('### ') || !(name in waiting)) return part;
+      const value = waiting[name];
+      delete waiting[name];
+      return `${heading}\n\n${value}\n\n`;
+    })
+    .join('');
+}
+
 async function download(url) {
   const response = await fetch(url);
   if (!response.ok) return null;

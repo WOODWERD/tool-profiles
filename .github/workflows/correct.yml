@@ -1,0 +1,32 @@
+name: Correct a profile
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  correct:
+    # A reviewer replies with a line such as "part: 97 72 180". The script checks again that they may.
+    if: >-
+      !github.event.issue.pull_request && (
+        startsWith(github.event.comment.body, 'part') ||
+        startsWith(github.event.comment.body, 'brand') ||
+        startsWith(github.event.comment.body, 'type')
+      ) && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    outputs: { published: '${{ steps.correct.outputs.published }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: correct
+        run: node scripts/correct.mjs
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+  site:
+    needs: correct
+    # The development repo is private and has no site.
+    if: needs.correct.outputs.published == 'yes' && !github.event.repository.private
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/pages.yml

@@ -127,6 +127,9 @@ function showPicked(tool) {
       part: tool.part,
       kind: tool.kind,
     });
+  // The request it came in with, where a reviewer can correct it by replying.
+  const link = { href: `https://github.com/${REPO}/issues/${tool.request}`, target: '_blank', rel: 'noopener' };
+  const nameLink = tool.request ? [make('a', link, 'Correct the name')] : [];
   const bin = make('button', { type: 'button', className: 'button main' }, 'Make a bin in Grid Ctrl');
   bin.onclick = () => openInGridCtrl(file('trace.json'));
   place.replaceChildren(
@@ -134,7 +137,12 @@ function showPicked(tool) {
       'div',
       {},
       make('h2', {}, tool.name),
-      make('p', { className: 'help' }, `${tool.kind}, ${size(tool)}. Traced by ${tool.credit.join(', ')}.`),
+      make(
+        'p',
+        { className: 'help' },
+        `${tool.kind}, ${size(tool)}. Traced by ${tool.credit.join(', ')}. `,
+        ...nameLink,
+      ),
       make('p', { className: 'help', id: 'binError', hidden: true }),
     ),
     make(
