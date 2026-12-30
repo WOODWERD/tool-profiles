@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="shared.css" />
-    <link rel="stylesheet" href="page.css?x0.0.7" />
+    <link rel="stylesheet" href="page.css?x0.0.8" />
   </head>
   <body>
     <div class="bench">
@@ -69,6 +69,10 @@
                   display: grid;
                   grid-template-columns: repeat(3, minmax(0, 1fr));
                   gap: 16px 20px;
+                  grid-template-rows: auto auto 1fr;
+                }
+                .toolmenu.jobs .groups > div:nth-child(5) {
+                  grid-row: span 2;
                 }
                 .toolmenu.jobs h2 {
                   margin: 0 0 4px;
@@ -147,7 +151,11 @@
                   }
                   .toolmenu.jobs .groups {
                     grid-template-columns: minmax(0, 1fr);
+                    grid-template-rows: none;
                     gap: 10px;
+                  }
+                  .toolmenu.jobs .groups > div:nth-child(5) {
+                    grid-row: auto;
                   }
                   .toolmenu.jobs ul {
                     display: grid;
@@ -193,11 +201,6 @@
                     <li>
                       <a href="https://woodwerd.github.io/filament-ctrl/"
                         ><b>Filament Ctrl</b><small>Spools on hand</small></a
-                      >
-                    </li>
-                    <li>
-                      <a href="https://woodwerd.github.io/know-tools/"
-                        ><b>Know Tools</b><small>Use them right</small></a
                       >
                     </li>
                   </ul>
@@ -297,6 +300,16 @@
                     </li>
                   </ul>
                 </div>
+                <div>
+                  <h2>Know it</h2>
+                  <ul>
+                    <li>
+                      <a href="https://woodwerd.github.io/know-tools/"
+                        ><b>Know Tools</b><small>Use them right</small></a
+                      >
+                    </li>
+                  </ul>
+                </div>
               </div>
               <a class="every" href="https://woodwerd.github.io/">See what each one does</a>
             </div>
@@ -308,7 +321,7 @@
         <div class="brand">
           <h1>Tool Profiles</h1>
           <span class="by">Traced by the people who own the tools</span>
-          <span class="by mono">· x0.0.7</span>
+          <span class="by mono">· x0.0.8</span>
         </div>
         <div class="leds">
           <a href="#share" class="guidelink">Share a profile</a>
@@ -523,7 +536,7 @@
           >
         </div>
         <p>
-          <b>Tool Profiles x0.0.7</b> · <a data-repo="">Repository</a> ·
+          <b>Tool Profiles x0.0.8</b> · <a data-repo="">Repository</a> ·
           <a data-repo="/blob/main/LICENSE">Code: AGPL-3.0</a> ·
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">Profiles: CC BY-SA 4.0</a> · by WOODWERD LLC
         </p>
@@ -539,6 +552,6 @@
     </div>
 
     <script src="chrome.js"></script>
-    <script type="module" src="app.js?x0.0.7"></script>
+    <script type="module" src="app.js?x0.0.8"></script>
   </body>
 </html>

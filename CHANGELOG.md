@@ -1,5 +1,9 @@
 # Changelog
 
+## x0.0.8
+
+- Know Tools moved to Know it, a new group in the All WOODWERD tools menu.
+
 ## x0.0.7
 
 - A reviewer can correct a brand, part number or type with a one-line reply, before or after publishing.
