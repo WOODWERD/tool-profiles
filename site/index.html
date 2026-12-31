@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="shared.css" />
-    <link rel="stylesheet" href="page.css?x0.0.9" />
+    <link rel="stylesheet" href="page.css?x0.0.10" />
   </head>
   <body>
     <div class="bench">
@@ -321,10 +321,10 @@
         <div class="brand">
           <h1>Tool Profiles</h1>
           <span class="by">Traced by the people who own the tools</span>
-          <span class="by mono">· x0.0.9</span>
+          <span class="by mono">· x0.0.10</span>
         </div>
         <div class="leds">
-          <a href="#share" class="guidelink">Share a profile</a>
+          <a href="guide.html" class="guidelink">How to add a tool</a>
           <span class="theme" role="group" aria-label="Color theme">
             <button
               type="button"
@@ -374,12 +374,73 @@
         </section>
 
         <section class="settings" id="share" aria-labelledby="shareHeading">
-          <div class="band"><h2 id="shareHeading">Share a profile</h2></div>
+          <div class="band"><h2 id="shareHeading">Add a tool</h2></div>
           <div class="settings-body">
+            <div id="steps">
+              <p>Is your tool missing? Anyone can add one from a photo, and no drawing is needed.</p>
+              <ol class="steps">
+                <li>
+                  <img
+                    src="guide/photo.webp"
+                    width="607"
+                    height="793"
+                    loading="lazy"
+                    alt="Pliers on the printed photo sheet"
+                  /><b>1. Take a photo</b><span>On a printed sheet that gives the size.</span>
+                </li>
+                <li>
+                  <img
+                    src="guide/edge.webp"
+                    width="334"
+                    height="900"
+                    loading="lazy"
+                    alt="An orange outline around the pliers"
+                  /><b>2. Trace it</b><span>Trace Ctrl finds the outline. Press Share there.</span>
+                </li>
+                <li>
+                  <img
+                    class="on-light"
+                    src="guide/step-form.light.webp"
+                    width="330"
+                    height="476"
+                    loading="lazy"
+                    alt="The outline in the share form"
+                  /><img
+                    class="on-dark"
+                    src="guide/step-form.dark.webp"
+                    width="330"
+                    height="476"
+                    loading="lazy"
+                    alt="The outline in the share form"
+                  /><b>3. Check and send</b><span>The form comes filled in. You need a free GitHub account.</span>
+                </li>
+                <li>
+                  <img
+                    class="on-light"
+                    src="guide/step-live.light.webp"
+                    width="151"
+                    height="305"
+                    loading="lazy"
+                    alt="A tool on the library shelf"
+                  /><img
+                    class="on-dark"
+                    src="guide/step-live.dark.webp"
+                    width="151"
+                    height="305"
+                    loading="lazy"
+                    alt="A tool on the library shelf"
+                  /><b>4. It's in the library</b><span>After a check, with your name on it.</span>
+                </li>
+              </ol>
+              <div class="actions">
+                <a class="button main" href="guide.html">Show me how, step by step</a
+                ><a class="button" href="https://woodwerd.github.io/trace-ctrl/">Start in Trace Ctrl</a>
+              </div>
+              <h3>Already have a tool file?</h3>
+            </div>
             <p>
-              Trace your tool in <a href="https://woodwerd.github.io/trace-ctrl/">Trace Ctrl</a> and press "Share with
-              the community", or open its tool file here. Only the profile and what you type below is shared. Your photo
-              and where you keep the tool are left out.
+              Open it here. Only the profile and what you type below is shared. Your photo and where you keep the tool
+              are left out.
             </p>
             <label class="drop" id="drop"
               ><input type="file" id="file" accept=".json,application/json" /><b id="dropTitle">Open a tool file</b
@@ -536,7 +597,7 @@
           >
         </div>
         <p>
-          <b>Tool Profiles x0.0.9</b> · <a data-repo="">Repository</a> ·
+          <b>Tool Profiles x0.0.10</b> · <a data-repo="">Repository</a> ·
           <a data-repo="/blob/main/LICENSE">Code: AGPL-3.0</a> ·
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">Profiles: CC BY-SA 4.0</a> · by WOODWERD LLC
         </p>
@@ -552,6 +613,6 @@
     </div>
 
     <script src="chrome.js"></script>
-    <script type="module" src="app.js?x0.0.9"></script>
+    <script type="module" src="app.js?x0.0.10"></script>
   </body>
 </html>

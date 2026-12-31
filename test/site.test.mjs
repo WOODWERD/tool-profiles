@@ -31,8 +31,16 @@ test('the form has only text fields, so a link can fill them in', () => {
 
 test('the version is the same everywhere', () => {
   const [current] = /x\d+\.\d+\.\d+/.exec(file('CHANGELOG.md'));
-  const found = file('site/index.html').match(/x\d+\.\d+\.\d+/g);
-  assert.ok(found.length && found.every((version) => version === current));
+  for (const page of ['site/index.html', 'site/guide.html']) {
+    const found = file(page).match(/x\d+\.\d+\.\d+/g);
+    assert.ok(found.length && found.every((version) => version === current), page);
+  }
+});
+
+test('every picture on the pages is there, and none is left over', () => {
+  const shown = new Set(['index', 'guide'].flatMap((page) => file(`site/${page}.html`).match(/guide\/[\w.-]+\.webp/g)));
+  const there = fs.readdirSync(new URL('../site/guide/', import.meta.url)).map((name) => `guide/${name}`);
+  assert.deepEqual([...shown].sort(), there.sort());
 });
 
 test('a profile survives the trip through the link', () => {

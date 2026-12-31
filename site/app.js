@@ -233,6 +233,7 @@ function openTrace(text, title) {
     byId('which').replaceChildren(...traced.map((tool, i) => option(String(i), tool.name)));
     byId('whichField').hidden = traced.length < 2;
     byId('shareForm').hidden = false;
+    byId('steps').hidden = true;
     chooseTraced();
   } catch (error) {
     byId('shareForm').hidden = true;

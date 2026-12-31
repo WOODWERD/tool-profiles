@@ -282,3 +282,260 @@ h2 {
     height: 240px;
   }
 }
+
+/* ---------- how to add a tool ---------- */
+.lede {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 17px;
+}
+h3 {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+#steps {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+#steps[hidden] {
+  display: none;
+}
+#steps p {
+  margin: 0;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+}
+.steps img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin-bottom: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ground);
+}
+.steps span {
+  font-size: 13px;
+  color: var(--soft);
+}
+.guide figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+.guide figure img,
+.guide figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.guide figcaption {
+  font-size: 13px;
+  color: var(--soft);
+}
+.guide .verdict {
+  font-weight: 600;
+  text-align: center;
+}
+.guide figcaption b {
+  color: var(--ink);
+}
+.guide .looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  gap: 21px;
+}
+.guide .looks:not(.three) img {
+  height: 380px;
+  object-fit: contain;
+  background: var(--ground);
+}
+.guide .looks.three {
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  gap: 13px;
+}
+.need,
+.then {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 21px;
+  max-width: 75ch;
+}
+.need li,
+.then li {
+  margin: 0;
+}
+.guide .more summary {
+  min-height: 34px;
+  align-content: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+.guide .more p {
+  margin: 8px 0 0;
+}
+.ends {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.drawn {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  max-width: 560px;
+  padding: 21px;
+  border: 1.5px dashed var(--strong);
+  border-radius: 13px;
+  background: var(--ground);
+}
+.drawn .t {
+  font-weight: 600;
+}
+.drawn .hot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px;
+  border: 3px solid #e39a1f;
+  border-radius: 10px;
+}
+.drawn .hot.end {
+  align-self: flex-end;
+  padding: 5px;
+}
+.drawn .hot i {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e39a1f;
+  color: #0c0b09;
+  font:
+    700 14px/22px Inter,
+    Arial,
+    sans-serif;
+  text-align: center;
+}
+.drawn .l {
+  font-size: 13px;
+  font-weight: 600;
+}
+.drawn .b {
+  overflow: hidden;
+  padding: 8px 11px;
+  border: 1px solid var(--strong);
+  border-radius: 6px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.drawn .c {
+  display: flex;
+  gap: 8px;
+}
+.drawn .c u {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+.drawn .go {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #1f7f37;
+  color: #fff;
+  font-weight: 600;
+}
+/* The numbers in this list are the numbers on the picture next to it. */
+.marks-list {
+  list-style: none;
+  counter-reset: mark;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.marks-list li {
+  counter-increment: mark;
+  position: relative;
+  margin: 0;
+  padding-left: 34px;
+  min-height: 24px;
+}
+.marks-list li::before {
+  content: counter(mark);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e39a1f;
+  color: #0c0b09;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+/* Each picture comes in light and dark. A hidden one is never downloaded. */
+.on-dark {
+  display: none;
+}
+:root[data-theme='dark'] .on-light {
+  display: none;
+}
+:root[data-theme='dark'] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .on-light {
+    display: none;
+  }
+  :root:not([data-theme='light']) .on-dark {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .steps,
+  .guide .looks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .guide .looks.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guide .looks:not(.three) img {
+    height: 230px;
+  }
+}

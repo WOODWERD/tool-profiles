@@ -6,10 +6,12 @@ Find your tool and turn it into a Gridfinity bin in [Grid Ctrl](https://woodwerd
 
 **[Open the library](https://woodwerd.github.io/tool-profiles/)**
 
-## Share a profile
+## Add a tool
 
-1. Trace your tool from a photo in [Trace Ctrl](https://woodwerd.github.io/trace-ctrl/) and save its tool file.
-2. Open that file under "Share a profile" on the library page, and check the name and length.
+**[How to add a tool, in pictures](https://woodwerd.github.io/tool-profiles/guide.html)**. In short:
+
+1. Trace your tool from a photo in [Trace Ctrl](https://woodwerd.github.io/trace-ctrl/) and press **Share** there. The library page opens with your tool in it.
+2. Check the name, type and length. The tool should stand upright.
 3. Press **Continue on GitHub**. The form opens filled in. Tick the box and send it.
 
 A check runs by itself and draws your profile. Once a reviewer approves it, it goes on the page with your GitHub name on it. You need a free GitHub account to share, and none to look or download.

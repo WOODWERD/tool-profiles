@@ -1,5 +1,10 @@
 # Changelog
 
+## x0.0.10
+
+- A new guide, "How to add a tool", shows every screen from the photo to the library, with the buttons numbered.
+- "Share a profile" is now "Add a tool". It starts with four pictures of how it works.
+
 ## x0.0.9
 
 - The All WOODWERD tools menu lists Know 3D Printing under Know it, in place of the Support-free library.
